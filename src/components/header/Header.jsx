@@ -1,11 +1,11 @@
-import cl from "./Header.module.css";
+import styles from "./Header.module.css";
 
 function Header() {
     return (
-        <div className={cl.header}>
+        <div className={styles.header}>
             <div>
-                <h1 className={cl.title}>Курсы обмена валют</h1>
-                <p className={cl.subtitle}>exchange rates</p>
+                <h1 className="">Курсы обмена валют</h1>
+                <p className="">exchange rates</p>
             </div>
         </div>
     );

@@ -1,39 +1,5 @@
 .footer {
-    display: grid;
-    flex: 0 0 auto;
-    grid-template-columns: auto auto;
-    grid-template-rows: auto auto;
-    justify-content: space-around;
-    padding: 1.25rem 0;
-    height: fit-content;
-    background-color: #1e1a34;
-}
-
-.labelRu {
-    color: #becaea;
-    font-size: 36px;
-}
-
-.labelEn {
-    color: #777fa8;
-    font-size: 36px;
-    margin-left: 5px;
-}
-
-.time {
-    display: block;
-    color: #becaea;
-    font-size: 96px;
-}
-
-.date {
-    display: block;
-    color: #becaea;
-    font-size: 96px;
-}
-
-.warning {
-    grid-column-start: 1;
-    grid-column-end: 3;
-    color: #becaea;
+    background: #2c3e50;
+    color: white;
+    padding: 10px;
 }

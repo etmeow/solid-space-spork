@@ -1,20 +1,5 @@
 .header {
-    display: flex;
-    flex: 0 0 auto;
-    justify-content: center;
-    align-items: center;
-    height: fit-content;
-    background-color: #1e1a34;
-}
-
-.title {
-    font-weight: normal;
-    font-size: 95px;
-    color: #dfdbd5;
-}
-
-.subtitle {
-    color: #7b83ad;
-    text-align: right;
-    font-size: 38px;
+    background: #2c3e50;
+    color: white;
+    padding: 10px;
 }
