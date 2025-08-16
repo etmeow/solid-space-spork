@@ -5,24 +5,24 @@ function Footer() {
         <div className={styles.footer}>
             <div>
                 <div>
-                    <span>Время</span>
-                    <span>time</span>
+                    <span className={styles.labelRu}>Время</span>
+                    <span className={styles.labelEn}>time</span>
                 </div>
-                <time>09:30</time>
+                <time className={styles.time}>09:30</time>
             </div>
 
             <div>
                 <div>
-                    <span>Дата</span>
-                    <span>date</span>
+                    <span className={styles.labelRu}>Дата</span>
+                    <span className={styles.labelEn}>date</span>
                 </div>
-                <time>26.03.2025</time>
+                <time className={styles.time}>26.03.2025</time>
             </div>
 
-            <p>
+            <h3 className={styles.warning}>
                 Курсы валют могут отличаться на момент обмена в связи с
                 изменением банком условий обмена валют
-            </p>
+            </h3>
         </div>
     );
 }
