@@ -1,0 +1,22 @@
+.flagImage {
+    width: 24vh;
+    height: auto;
+    margin-bottom: 1.25rem;
+}
+
+.rateLabels {
+    width: fit-content;
+}
+
+.rateLabelRu {
+    font-size: 3.75rem;
+}
+.rateLabelEn {
+    font-size: 1.25rem;
+    text-align: right;
+}
+
+.rateValue {
+    font-size: 7.5rem;
+    text-align: right;
+}

@@ -12,9 +12,9 @@ function Footer() {
             </div>
 
             <div>
-                <div>
-                    <span className={styles.labelRu}>Дата</span>
-                    <span className={styles.labelEn}>date</span>
+                <div className={styles.labels}>
+                    <label className={styles.labelRu}>Дата</label>
+                    <label className={styles.labelEn}>date</label>
                 </div>
                 <time className={styles.time}>26.03.2025</time>
             </div>
