@@ -1,0 +1,33 @@
+th,
+td {
+    padding: 0.5rem;
+    text-align: left;
+}
+
+td {
+    font-size: 4.25rem;
+}
+
+.currencyTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.columnTitle {
+    font-size: 2.25rem;
+}
+
+.columnSubtitle {
+    font-size: 0.875rem;
+}
+
+.currencyFlag {
+    width: 25vh;
+    height: auto;
+    margin-right: 0.5rem;
+}
+
+.currencyFlagContainer {
+    width: 30px;
+    padding: 0;
+}
