@@ -1,33 +1,39 @@
-th,
-td {
-    padding: 0.5rem;
-    text-align: left;
-}
-
-td {
-    font-size: 4.25rem;
-}
-
-.currencyTable {
+.row {
+    display: flex;
     width: 100%;
-    border-collapse: collapse;
 }
 
-.columnTitle {
+.cell {
+    flex-grow: 1;
+}
+
+.header_row {
+    margin-bottom: 30px;
+}
+
+.title {
     font-size: 2.25rem;
 }
 
-.columnSubtitle {
+.subtitle {
     font-size: 0.875rem;
 }
 
-.currencyFlag {
-    width: 25vh;
-    height: auto;
-    margin-right: 0.5rem;
+.rate {
+    font-size: 4.25rem;
 }
 
-.currencyFlagContainer {
-    width: 30px;
-    padding: 0;
+.flag {
+    width: 35vh;
+    height: auto;
+}
+
+.currency_table {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.last {
+    font-size: 50px;
 }

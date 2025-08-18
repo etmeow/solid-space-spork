@@ -1,10 +1,9 @@
 import PageLayout from "../page-layout/PageLayout";
 import styles from "./TableCurrecyPage.module.css";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay } from "swiper/modules";
+import { Autoplay, EffectFade } from "swiper/modules";
 import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
+import "swiper/css/effect-fade";
 
 const currenciesList = [
     {
@@ -15,24 +14,28 @@ const currenciesList = [
         priority: 1,
     },
     {
+        name: "eur",
         buyPrice: "0.9500",
         flagImage: "eu_usa.png",
         sellPrice: "1.1500",
         priority: 3,
     },
     {
+        name: "gbp",
         buyPrice: "93.40",
         flagImage: "eu.png",
         sellPrice: "97.00",
         priority: 2,
     },
     {
+        name: "cny",
         buyPrice: "91.40",
         flagImage: "cny.png",
         sellPrice: "94.00",
         priority: 2,
     },
     {
+        name: "jpy",
         buyPrice: "31.40",
         flagImage: "gbp.png",
         sellPrice: "44.00",
@@ -41,75 +44,92 @@ const currenciesList = [
 ];
 
 function TableCurrecyPage({ size = 3 }) {
-    const groupedCurrencies = [];
+    const currenciesPacks = [];
 
     for (let i = 0; i < currenciesList.length; i += size) {
-        groupedCurrencies.push(currenciesList.slice(i, i + size));
+        currenciesPacks.push(currenciesList.slice(i, i + size));
     }
 
     return (
         <PageLayout>
-            <Swiper
-                modules={[Autoplay]}
-                autoplay={{ delay: 3000, disableOnInteraction: false }}
-                loop={true}
-                slidesPerView={1}
-            >
-                {groupedCurrencies.map((group, index) => (
-                    <SwiperSlide key={index}>
-                        <table className={styles.currencyTable}>
-                            <TableHead />
-                            <tbody>
-                                {group.map((curr) => (
-                                    <CurrencyRow
-                                        flag={curr.flagImage}
-                                        sellRate={curr.sellPrice}
-                                        buyRate={curr.buyPrice}
-                                        key={curr.flagImage}
-                                    />
-                                ))}
-                            </tbody>
-                        </table>
-                    </SwiperSlide>
-                ))}
-            </Swiper>
+            <HeaderRow />
+            <CurrencyCarousel currenciesPacks={currenciesPacks} />
         </PageLayout>
     );
 }
 
 export default TableCurrecyPage;
 
-// Внутренние компоненты для TableCurrecyPage
+// Внутренние компоненты для FlexTableCurrecyPage:
 
-function TableHead() {
+function CurrencyCarousel({ currenciesPacks }) {
     return (
-        <thead>
-            <tr>
-                <th></th>
-                <ColumnHeader title="Покупка" subtitle="we buy at" />
-                <ColumnHeader title="Продажа" subtitle="we sell at" />
-            </tr>
-        </thead>
+        <Swiper
+            modules={[Autoplay]}
+            autoplay={{ delay: 3000, disableOnInteraction: false }}
+            speed={1500}
+            loop={true}
+            slidesPerView={1}
+        >
+            {currenciesPacks.map((pack, index) => (
+                <SwiperSlide key={index}>
+                    <CurrencySlideContent pack={pack} index={index} />
+                </SwiperSlide>
+            ))}
+        </Swiper>
     );
 }
 
-function ColumnHeader({ title, subtitle }) {
+function CurrencySlideContent({ pack, index }) {
     return (
-        <th>
-            <h4 className={styles.columnTitle}>{title}</h4>
-            <span className={styles.columnSubtitle}>{subtitle}</span>
-        </th>
+        <div key={index} className={styles.currency_table}>
+            {pack.map((curr) => (
+                <CurrencyRow
+                    flag={curr.flagImage}
+                    sellRate={curr.sellPrice}
+                    buyRate={curr.buyPrice}
+                    key={curr.flagImage}
+                />
+            ))}
+            {index === 1 && <h1 className={styles.last}>INFO</h1>}
+        </div>
+    );
+}
+
+function HeaderRow() {
+    return (
+        <div className={[styles.row, styles.header_row].join(" ")}>
+            <FlagCell />
+            <HeaderCell title="Покупка" subtitle="we buy at" />
+            <HeaderCell title="Продажа" subtitle="we sell at" />
+        </div>
     );
 }
 
 function CurrencyRow({ flag, buyRate, sellRate }) {
     return (
-        <tr>
-            <td className={styles.currencyFlagContainer}>
-                <img className={styles.currencyFlag} src={flag} alt="" />
-            </td>
-            <td>{buyRate}</td>
-            <td>{sellRate}</td>
-        </tr>
+        <div className={[styles.row, styles.currency_row].join(" ")}>
+            <FlagCell flag={flag} />
+            <CurrencyCell rate={buyRate} />
+            <CurrencyCell rate={sellRate} />
+        </div>
+    );
+}
+
+function CurrencyCell({ rate }) {
+    return <div className={[styles.cell, styles.rate].join(" ")}>{rate}</div>;
+}
+
+function FlagCell({ flag }) {
+    if (!flag) return <div className={styles.flag}></div>;
+    return <img className={[styles.flag].join(" ")} src={flag} alt="" />;
+}
+
+function HeaderCell({ title, subtitle }) {
+    return (
+        <div className={styles.cell}>
+            <h4 className={styles.title}>{title}</h4>
+            <span className={styles.subtitle}>{subtitle}</span>
+        </div>
     );
 }
