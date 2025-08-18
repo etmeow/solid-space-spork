@@ -55,18 +55,27 @@ function FlexTableCurrecyPage({ size = 3 }) {
         <PageLayout>
             <HeaderRow />
 
-            <div className={styles.currency_table}>
-                {currenciesPacks.map((pack) =>
-                    pack.map((curr) => (
-                        <CurrencyRow
-                            flag={curr.flagImage}
-                            sellRate={curr.sellPrice}
-                            buyRate={curr.buyPrice}
-                            key={curr.flagImage}
-                        />
-                    ))
-                )}
-            </div>
+            <Swiper
+                modules={[Autoplay]}
+                autoplay={{ delay: 3000, disableOnInteraction: false }}
+                loop={true}
+                slidesPerView={1}
+            >
+                {currenciesPacks.map((pack, index) => (
+                    <SwiperSlide key={index}>
+                        <div key={index} className={styles.currency_table}>
+                            {pack.map((curr) => (
+                                <CurrencyRow
+                                    flag={curr.flagImage}
+                                    sellRate={curr.sellPrice}
+                                    buyRate={curr.buyPrice}
+                                    key={curr.flagImage}
+                                />
+                            ))}
+                        </div>
+                    </SwiperSlide>
+                ))}
+            </Swiper>
         </PageLayout>
     );
 }
