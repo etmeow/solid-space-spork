@@ -1,10 +1,9 @@
 import PageLayout from "../page-layout/PageLayout";
 import styles from "./FlexTableCurrecyPage.module.css";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay } from "swiper/modules";
+import { Autoplay, EffectFade } from "swiper/modules";
 import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
+import "swiper/css/effect-fade";
 
 const currenciesList = [
     {
@@ -54,28 +53,7 @@ function FlexTableCurrecyPage({ size = 3 }) {
     return (
         <PageLayout>
             <HeaderRow />
-
-            <Swiper
-                modules={[Autoplay]}
-                autoplay={{ delay: 3000, disableOnInteraction: false }}
-                loop={true}
-                slidesPerView={1}
-            >
-                {currenciesPacks.map((pack, index) => (
-                    <SwiperSlide key={index}>
-                        <div key={index} className={styles.currency_table}>
-                            {pack.map((curr) => (
-                                <CurrencyRow
-                                    flag={curr.flagImage}
-                                    sellRate={curr.sellPrice}
-                                    buyRate={curr.buyPrice}
-                                    key={curr.flagImage}
-                                />
-                            ))}
-                        </div>
-                    </SwiperSlide>
-                ))}
-            </Swiper>
+            <CurrencyCarousel currenciesPacks={currenciesPacks} />
         </PageLayout>
     );
 }
@@ -83,6 +61,40 @@ function FlexTableCurrecyPage({ size = 3 }) {
 export default FlexTableCurrecyPage;
 
 // Внутренние компоненты для FlexTableCurrecyPage:
+
+function CurrencyCarousel({ currenciesPacks }) {
+    return (
+        <Swiper
+            modules={[Autoplay]}
+            autoplay={{ delay: 3000, disableOnInteraction: false }}
+            speed={1500}
+            loop={true}
+            slidesPerView={1}
+        >
+            {currenciesPacks.map((pack, index) => (
+                <SwiperSlide key={index}>
+                    <CurrencySlideContent pack={pack} index={index} />
+                </SwiperSlide>
+            ))}
+        </Swiper>
+    );
+}
+
+function CurrencySlideContent({ pack, index }) {
+    return (
+        <div key={index} className={styles.currency_table}>
+            {pack.map((curr) => (
+                <CurrencyRow
+                    flag={curr.flagImage}
+                    sellRate={curr.sellPrice}
+                    buyRate={curr.buyPrice}
+                    key={curr.flagImage}
+                />
+            ))}
+            {index === 1 && <h1 className={styles.last}>INFO</h1>}
+        </div>
+    );
+}
 
 function HeaderRow() {
     return (
