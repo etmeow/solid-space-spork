@@ -1,15 +1,11 @@
 import PageLayout from "../page-layout/PageLayout";
 import styles from "./OneCurrencyPage.module.css";
 
-function OneCurrencyPage() {
+function OneCurrencyPage({ valuta }) {
     return (
         <PageLayout>
             <div>
-                <img
-                    className={styles.flagImage}
-                    src={"usd.png"}
-                    alt="USD Flag"
-                />
+                <img className={styles.flagImage} src={valuta} alt="USD Flag" />
 
                 <div>
                     <div className={styles.rateLabels}>
