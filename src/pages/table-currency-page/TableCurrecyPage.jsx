@@ -48,6 +48,10 @@ function TableCurrecyPage({ size = 3, outerSwiperRef }) {
         const outer = outerSwiperRef.current;
         const inner = innerSwiperRef.current;
 
+        console.log(inner);
+
+        inner.autoplay.stop();
+
         // при заходе на слайд таблицы — остановим внешний autoplay
         const handleOuterChange = () => {
             if (outer.realIndex === 3) {
@@ -75,8 +79,8 @@ function TableCurrecyPage({ size = 3, outerSwiperRef }) {
             <Swiper
                 modules={[Autoplay]}
                 onSwiper={(swiper) => (innerSwiperRef.current = swiper)}
-                autoplay={{ delay: 2000, disableOnInteraction: false }}
-                speed={1200}
+                autoplay={{ delay: 5000, disableOnInteraction: false }}
+                speed={800}
                 loop={false} // важно! иначе "reachEnd" не сработает
                 slidesPerView={1}
             >
