@@ -1,31 +1,35 @@
+// App.jsx
+import { useRef } from "react";
 import OneCurrencyPage from "./pages/one-currency-page/OneCurrencyPage";
-import PageLayout from "./pages/page-layout/PageLayout";
 import TableCurrecyPage from "./pages/table-currency-page/TableCurrecyPage";
-
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
 
-// мой коммент;
-
 function App() {
+    const outerSwiperRef = useRef(null);
+
     return (
-        <>
-            <Swiper>
-                <SwiperSlide>
-                    <OneCurrencyPage valuta={"usd.png"} />
-                </SwiperSlide>
-                <SwiperSlide>
-                    <OneCurrencyPage valuta={"cny.png"} />
-                </SwiperSlide>
-                <SwiperSlide>
-                    <OneCurrencyPage valuta={"eu.png"} />
-                </SwiperSlide>
-                <SwiperSlide>
-                    <TableCurrecyPage size={2} />
-                </SwiperSlide>
-            </Swiper>
-        </>
+        <Swiper
+            modules={[Autoplay]}
+            onSwiper={(swiper) => (outerSwiperRef.current = swiper)}
+            autoplay={{ delay: 3000, disableOnInteraction: false }}
+            speed={1500}
+            loop={true}
+        >
+            <SwiperSlide>
+                <OneCurrencyPage valuta="usd.png" />
+            </SwiperSlide>
+            <SwiperSlide>
+                <OneCurrencyPage valuta="cny.png" />
+            </SwiperSlide>
+            <SwiperSlide>
+                <OneCurrencyPage valuta="eu.png" />
+            </SwiperSlide>
+            <SwiperSlide>
+                <TableCurrecyPage outerSwiperRef={outerSwiperRef} />
+            </SwiperSlide>
+        </Swiper>
     );
 }
 
