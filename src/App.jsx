@@ -1,35 +1,47 @@
 // App.jsx
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import OneCurrencyPage from "./pages/one-currency-page/OneCurrencyPage";
 import TableCurrecyPage from "./pages/table-currency-page/TableCurrecyPage";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay } from "swiper/modules";
-import "swiper/css";
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 
 function App() {
-    const outerSwiperRef = useRef(null);
+    const [appSlider, setAppSlider] = useState(null);
+    const [activeSlide, setActiveSlide] = useState(0);
+    const [isAppSliderPlaying, setIsAppSliderPlaying] = useState(true);
+
+    const settings = {
+        infinite: true,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        autoplay: isAppSliderPlaying,
+        speed: 300,
+        autoplaySpeed: 3000,
+        cssEase: "linear",
+        ref: (slider) => setAppSlider(slider),
+        beforeChange: (current, next) => {
+            setActiveSlide(next);
+            if (next === 3) {
+                setIsAppSliderPlaying(false);
+            }
+        },
+    };
 
     return (
-        <Swiper
-            modules={[Autoplay]}
-            onSwiper={(swiper) => (outerSwiperRef.current = swiper)}
-            autoplay={{ delay: 3000, disableOnInteraction: false }}
-            speed={1500}
-            loop={true}
-        >
-            <SwiperSlide>
-                <OneCurrencyPage valuta="usd.png" />
-            </SwiperSlide>
-            <SwiperSlide>
-                <OneCurrencyPage valuta="cny.png" />
-            </SwiperSlide>
-            <SwiperSlide>
-                <OneCurrencyPage valuta="eu.png" />
-            </SwiperSlide>
-            <SwiperSlide>
-                <TableCurrecyPage outerSwiperRef={outerSwiperRef} />
-            </SwiperSlide>
-        </Swiper>
+        <Slider {...settings}>
+            <OneCurrencyPage valuta={"usd.png"} />
+            <OneCurrencyPage valuta={"cny.png"} />
+            <OneCurrencyPage valuta={"eu.png"} />
+            <TableCurrecyPage
+                parentNav={appSlider}
+                isActive={activeSlide === 3}
+                onTableSliderComplete={() => {
+                    setIsAppSliderPlaying(true);
+                    appSlider.slickPlay();
+                }}
+            />
+        </Slider>
     );
 }
 

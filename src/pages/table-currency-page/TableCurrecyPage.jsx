@@ -1,10 +1,8 @@
 // TableCurrecyPage.jsx
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import PageLayout from "../page-layout/PageLayout";
 import styles from "./TableCurrecyPage.module.css";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay } from "swiper/modules";
-import "swiper/css";
+import Slider from "react-slick";
 
 const currenciesList = [
     {
@@ -34,68 +32,57 @@ const currenciesList = [
     },
 ];
 
-function TableCurrecyPage({ size = 3, outerSwiperRef }) {
-    const innerSwiperRef = useRef(null);
-
+function TableCurrecyPage({
+    size = 3,
+    parentNav,
+    isActive,
+    onTableSliderComplete,
+}) {
     const currenciesPacks = [];
     for (let i = 0; i < currenciesList.length; i += size) {
         currenciesPacks.push(currenciesList.slice(i, i + size));
     }
-
     const lastSlideNumber = currenciesPacks.length - 1;
 
+    const [tableSlider, setTableSlider] = useState(null);
+    const [activeSlide, setActiveSlide] = useState(0);
+
+    const settings = {
+        infinite: true,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        autoplay: false,
+        speed: 1000,
+        autoplaySpeed: 3000,
+        cssEase: "linear",
+        ref: (slider) => setTableSlider(slider),
+        beforeChange: (current, next) => setActiveSlide(next),
+        afterChange: (current) => {
+            if (current === lastSlideNumber && isActive) {
+                console.log("current, isActive");
+                tableSlider.slickPause();
+                onTableSliderComplete();
+            }
+        },
+    };
+
     useEffect(() => {
-        if (!outerSwiperRef?.current || !innerSwiperRef.current) return;
-
-        const outer = outerSwiperRef.current;
-        const inner = innerSwiperRef.current;
-
-        console.log(inner);
-
-        inner.autoplay.stop();
-
-        const handleOuterChange = () => {
-            if (outer.activeIndex === 3) {
-                outer.autoplay.stop();
-                inner.slideTo(0);
-                inner.autoplay.start();
-            }
-        };
-
-        const handleInnerChange = () => {
-            if (inner.activeIndex === lastSlideNumber) {
-                console.log("inner last page");
-                inner.autoplay.stop();
-                outer.autoplay.start();
-            }
-        };
-
-        outer.on("slideChange", handleOuterChange);
-        inner.on("slideChange", handleInnerChange);
-
-        return () => {
-            outer.off("slideChange", handleOuterChange);
-            inner.off("slideChange", handleInnerChange);
-        };
-    }, [outerSwiperRef, innerSwiperRef]);
+        if (isActive && tableSlider) {
+            tableSlider.slickGoTo(0);
+            tableSlider.slickPlay();
+        }
+    }, [isActive, tableSlider]);
 
     return (
         <PageLayout>
             <HeaderRow />
-            <Swiper
-                modules={[Autoplay]}
-                onSwiper={(swiper) => (innerSwiperRef.current = swiper)}
-                autoplay={{ delay: 6000, disableOnInteraction: false }}
-                speed={800}
-                loop={true}
-                slidesPerView={1}
-            >
+            <Slider {...settings}>
                 {currenciesPacks.map((pack, index) => (
-                    <SwiperSlide key={index}>
+                    <div key={index}>
                         <CurrencySlideContent pack={pack} />
-                    </SwiperSlide>
+                    </div>
                 ))}
-            </Swiper>
+            </Slider>
         </PageLayout>
     );
 }
