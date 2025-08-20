@@ -52,29 +52,28 @@ function App() {
         currenciesPacks.push(currenciesList.slice(i, i + size));
     }
 
-    return (
-        <Slider {...settings}>
-            {[
-                <OneCurrencyPage key="one-currency" valuta={"usd.png"} />,
-                ...currenciesPacks.map((pack, index) => (
-                    <PageLayout key={`page-layout-${index}`}>
-                        <TableCurrecyPage pack={pack} />
-                    </PageLayout>
-                )),
-                <AdPage key="ad-page" src={"ad1.jpg"} />,
-            ]}
+    const stages = [
+        [
+            <OneCurrencyPage key="one-currency" valuta={"usd.png"} />,
+            ...currenciesPacks.map((pack, index) => (
+                <PageLayout key={`page-layout-${index}`}>
+                    <TableCurrecyPage pack={pack} />
+                </PageLayout>
+            )),
+            <AdPage key="ad-page" src={"ad1.jpg"} />,
+        ],
+        [
+            <OneCurrencyPage key="one-currency" valuta={"eu.png"} />,
+            ...currenciesPacks.map((pack, index) => (
+                <PageLayout key={`page-layout-${index}`}>
+                    <TableCurrecyPage pack={pack} />
+                </PageLayout>
+            )),
+            <AdPage key="ad-page" src={"ad2.jpg"} />,
+        ],
+    ];
 
-            {[
-                <OneCurrencyPage key="one-currency" valuta={"eu.png"} />,
-                ...currenciesPacks.map((pack, index) => (
-                    <PageLayout key={`page-layout-${index}`}>
-                        <TableCurrecyPage pack={pack} />
-                    </PageLayout>
-                )),
-                <AdPage key="ad-page" src={"ad2.jpg"} />,
-            ]}
-        </Slider>
-    );
+    return <Slider {...settings}>{stages.map((stage, index) => stage)}</Slider>;
 }
 
 export default App;
