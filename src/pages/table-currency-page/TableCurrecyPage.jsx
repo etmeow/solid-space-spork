@@ -42,6 +42,8 @@ function TableCurrecyPage({ size = 3, outerSwiperRef }) {
         currenciesPacks.push(currenciesList.slice(i, i + size));
     }
 
+    const lastSlideNumber = currenciesPacks.length - 1;
+
     useEffect(() => {
         if (!outerSwiperRef?.current || !innerSwiperRef.current) return;
 
@@ -52,26 +54,30 @@ function TableCurrecyPage({ size = 3, outerSwiperRef }) {
 
         inner.autoplay.stop();
 
-        // при заходе на слайд таблицы — остановим внешний autoplay
         const handleOuterChange = () => {
-            if (outer.realIndex === 3) {
+            if (outer.activeIndex === 3) {
                 outer.autoplay.stop();
                 inner.slideTo(0);
-                inner.autoplay?.start();
+                inner.autoplay.start();
+            }
+        };
+
+        const handleInnerChange = () => {
+            if (inner.activeIndex === lastSlideNumber) {
+                console.log("inner last page");
+                inner.autoplay.stop();
+                outer.autoplay.start();
             }
         };
 
         outer.on("slideChange", handleOuterChange);
-
-        inner.on("reachEnd", () => {
-            inner.autoplay.stop();
-            outer.autoplay.start();
-        });
+        inner.on("slideChange", handleInnerChange);
 
         return () => {
             outer.off("slideChange", handleOuterChange);
+            inner.off("slideChange", handleInnerChange);
         };
-    }, [outerSwiperRef]);
+    }, [outerSwiperRef, innerSwiperRef]);
 
     return (
         <PageLayout>
@@ -79,9 +85,9 @@ function TableCurrecyPage({ size = 3, outerSwiperRef }) {
             <Swiper
                 modules={[Autoplay]}
                 onSwiper={(swiper) => (innerSwiperRef.current = swiper)}
-                autoplay={{ delay: 5000, disableOnInteraction: false }}
+                autoplay={{ delay: 6000, disableOnInteraction: false }}
                 speed={800}
-                loop={false} // важно! иначе "reachEnd" не сработает
+                loop={true}
                 slidesPerView={1}
             >
                 {currenciesPacks.map((pack, index) => (
