@@ -5,52 +5,30 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import AdPage from "./pages/ad-page/AdPage";
-
-const currenciesList = [
-    {
-        name: "usd",
-        buyPrice: "85.00",
-        flagImage: "usd.png",
-        sellPrice: "86.00",
-    },
-    {
-        name: "eur",
-        buyPrice: "0.9500",
-        flagImage: "eu_usa.png",
-        sellPrice: "1.1500",
-    },
-    { name: "gbp", buyPrice: "93.40", flagImage: "eu.png", sellPrice: "97.00" },
-    {
-        name: "cny",
-        buyPrice: "91.40",
-        flagImage: "cny.png",
-        sellPrice: "94.00",
-    },
-    {
-        name: "jpy",
-        buyPrice: "31.40",
-        flagImage: "gbp.png",
-        sellPrice: "44.00",
-    },
-];
+import { CurrencyService } from "./API/CurrencyService";
+import { useEffect, useState } from "react";
+import { sliderSettings, tableRowsSize } from "./appSettings";
 
 function App() {
-    const settings = {
-        infinite: true,
-        slidesToShow: 1,
-        slidesToScroll: 1,
-        autoplay: true,
-        speed: 300,
-        autoplaySpeed: 3000,
-        cssEase: "linear",
+    const [stageCount, setStageCount] = useState(0);
+    const [currenciesList, setCurrenciesList] = useState(null);
+    const [currenciesPacks, setCurrenciesPacks] = useState([]);
+
+    const fetchStageCount = async () => {
+        const res = await CurrencyService.getStageCount();
+        setStageCount(res);
     };
 
-    const size = 3;
-
-    const currenciesPacks = [];
-    for (let i = 0; i < currenciesList.length; i += size) {
-        currenciesPacks.push(currenciesList.slice(i, i + size));
-    }
+    const fetchCurrenciesList = async () => {
+        const res = await CurrencyService.getCurrencyExchangeRatesData();
+        const currenciesList = res.verticalCurrenciesList;
+        setCurrenciesList(res.verticalCurrenciesList);
+        const tmp = [];
+        for (let i = 0; i < currenciesList.length; i += tableRowsSize) {
+            tmp.push(currenciesList.slice(i, i + tableRowsSize));
+        }
+        setCurrenciesPacks(tmp);
+    };
 
     const stages = [
         [
@@ -73,7 +51,23 @@ function App() {
         ],
     ];
 
-    return <Slider {...settings}>{stages.map((stage, index) => stage)}</Slider>;
+    useEffect(() => {
+        fetchStageCount();
+        fetchCurrenciesList();
+    });
+
+    console.log(stageCount);
+
+    return (
+        <Slider
+            {...sliderSettings}
+            beforeChange={async () => {
+                console.log("123");
+            }}
+        >
+            {stages.map((stage, index) => stage)}
+        </Slider>
+    );
 }
 
 export default App;
